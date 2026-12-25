@@ -212,6 +212,10 @@ function __wbg_get_imports() {
             const ret = arg0.cancelBubble;
             return ret;
         },
+        __wbg_canvas_d658251c981d5677: function(arg0) {
+            const ret = arg0.canvas;
+            return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
+        },
         __wbg_checked_7cb0c6d85264a64d: function(arg0) {
             const ret = arg0.checked;
             return ret;
@@ -333,6 +337,9 @@ function __wbg_get_imports() {
             const ret = arg0.document;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
+        __wbg_drawImage_b72874ca4b94bed8: function() { return handleError(function (arg0, arg1, arg2, arg3) {
+            arg0.drawImage(arg1, arg2, arg3);
+        }, arguments); },
         __wbg_enqueue_e125527c8b98aa1f: function() { return handleError(function (arg0, arg1) {
             arg0.enqueue(arg1);
         }, arguments); },
@@ -402,6 +409,10 @@ function __wbg_get_imports() {
             const ret = arg0.height;
             return ret;
         },
+        __wbg_height_66c4024b56e617bc: function(arg0) {
+            const ret = arg0.height;
+            return ret;
+        },
         __wbg_height_8dddf69e35107c8a: function(arg0) {
             const ret = arg0.height;
             return ret;
@@ -436,6 +447,16 @@ function __wbg_get_imports() {
             let result;
             try {
                 result = arg0 instanceof Element;
+            } catch (_) {
+                result = false;
+            }
+            const ret = result;
+            return ret;
+        },
+        __wbg_instanceof_HtmlCanvasElement_fd1ff43a22265e2f: function(arg0) {
+            let result;
+            try {
+                result = arg0 instanceof HTMLCanvasElement;
             } catch (_) {
                 result = false;
             }
@@ -754,6 +775,9 @@ function __wbg_get_imports() {
         },
         __wbg_set_fillStyle_aa9f8e3e812caeff: function(arg0, arg1, arg2) {
             arg0.fillStyle = getStringFromWasm0(arg1, arg2);
+        },
+        __wbg_set_filter_6db0dbe6dda08286: function(arg0, arg1, arg2) {
+            arg0.filter = getStringFromWasm0(arg1, arg2);
         },
         __wbg_set_font_6af1c0d85e8bb479: function(arg0, arg1, arg2) {
             arg0.font = getStringFromWasm0(arg1, arg2);
