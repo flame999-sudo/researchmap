@@ -710,4 +710,11 @@ body.right-open .island.minimap-island{right:324px}
   .islands .isl-search kbd{display:none}
   .islands.search-open .isl-search input[type=search]{width:150px;padding:0 6px;opacity:1}
   .islands.search-open .isl-search kbd{display:block}
+  .chip{font-size:11px;padding:3px 8px}
+}
+/* Настройки (плавающая панель слева) сдвигают холст вправо на десктопе —
+   как body.set-open в v9; на узких экранах панель перекрывает холст. */
+body.set-open canvas.canvas{left:342px;width:calc(100% - 342px)}
+@media (max-width:820px){
+  body.set-open canvas.canvas{left:0}
 }
