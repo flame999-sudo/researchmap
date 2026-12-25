@@ -10,7 +10,7 @@
 <title>Карта научных ресурсов</title>
 <meta name="description" content="Читаемая карта научных ресурсов: шесть типов элементов, шесть типов прямых связей, проекции, выдача для курсовых.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%238a8f98'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style-243b18f578d65d7e.css" integrity="sha384-0taes6Xn+tDU4GwzN2tssCglDP3fBAOpY8WrO1PhwGnO5SFZ09yxx2ZS3FnH2Ohm"/>
+<link rel="stylesheet" href="/style-61fc12803f2ee683.css" integrity="sha384-px8I4q6qoQ0Hev/19G8/gi2lHOihT7BiA1ruEB3Dpw+49T8hXe+gcdt+67QxsKON"/>
 
 <script type="module">
 import init, * as bindings from '/karta-v9-rs-e9457e869ec6b1d1.js';
@@ -20,7 +20,7 @@ window.wasmBindings = bindings;
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: '/karta-v9-rs-8c1bdbedd91840be_bg.wasm' });
+    wasm = await init({ module_or_path: '/karta-v9-rs-84b34abe212a4f95_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -31,7 +31,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
 
-<link rel="modulepreload" href="/karta-v9-rs-e9457e869ec6b1d1.js" crossorigin="anonymous" integrity="sha384-HtFAbCBkw0Q5bIukWjROAjKJ+GMA2YfXTu8tPyoxSrnmOizEUwTkfaIYVVI6RByO"><link rel="preload" href="/karta-v9-rs-8c1bdbedd91840be_bg.wasm" crossorigin="anonymous" integrity="sha384-/EBhNLrVZaNUHe48JxN4t7QCOkRZef7/5HYDTX8RxC1oveqT159TvPmdS8WPirgM" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/karta-v9-rs-e9457e869ec6b1d1.js" crossorigin="anonymous" integrity="sha384-HtFAbCBkw0Q5bIukWjROAjKJ+GMA2YfXTu8tPyoxSrnmOizEUwTkfaIYVVI6RByO"><link rel="preload" href="/karta-v9-rs-84b34abe212a4f95_bg.wasm" crossorigin="anonymous" integrity="sha384-aZa/oxFAmL4g1vFuk0/9eZEqSrOPIqedvFd9DdeiSeYYUczXQu/i1K2jyGZujo0W" as="fetch" type="application/wasm"></head>
 <body>
 <noscript><p style="padding:20px;font-family:system-ui">Для работы карты нужен JavaScript с WebAssembly.</p></noscript>
 </body>

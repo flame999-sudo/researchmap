@@ -721,7 +721,7 @@ body.right-open .island.minimap-island{right:324px}
 /* iPhone/iOS Safari: нижняя адресная строка перекрывает низ приложения и не
    прячется (страница не скроллится). dvh отдаёт layout-выоту без хрома браузера,
    а ResizeObserver в приложении переподгоняет холст при появлении/скрытии панели. */
-html,body{height:100vh;height:100dvh;touch-action:none;overscroll-behavior:none}
+html,body{height:100vh;height:var(--vvh,100dvh);touch-action:none;overscroll-behavior:none}
 /* Скроллируемые области панелей продолжают прокручиваться касанием. */
 .pane-scroll,.tabbody,.mbody{overscroll-behavior:contain;touch-action:pan-y}
 /* visualViewport (--vvh из JS): на iOS standalone 100dvh может превышать
