@@ -13,14 +13,14 @@
 <link rel="stylesheet" href="/style-f122dbc6f7b1cc1f.css" integrity="sha384-EBijMJ5VEvVP7PcIY6FpDdaa4h9rRCQkY7PUGhclCDQQHZRp2I4LPoaxS+yvhs2K"/>
 
 <script type="module">
-import init, * as bindings from '/karta-v9-rs-3a4a67361567e51c.js';
+import init, * as bindings from '/karta-v9-rs-cb0ff013d8a184c9.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: '/karta-v9-rs-90fd7f9762714373_bg.wasm' });
+    wasm = await init({ module_or_path: '/karta-v9-rs-e3de16c9935589f9_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -31,7 +31,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
 
-<link rel="modulepreload" href="/karta-v9-rs-3a4a67361567e51c.js" crossorigin="anonymous" integrity="sha384-iiLkpq8tmDbmzS4Wvdkw0uDs/I/D5+tJrKq32SbG/l+oDn1yjulpK8Cy/vesfbBf"><link rel="preload" href="/karta-v9-rs-90fd7f9762714373_bg.wasm" crossorigin="anonymous" integrity="sha384-Oh/x+rn8jQQMw8srpC1kxBaKwlctpbAB7PnYKh0QKkXXXFHF8DQ+/6NQ0LIix3yi" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/karta-v9-rs-cb0ff013d8a184c9.js" crossorigin="anonymous" integrity="sha384-s4Y8qs19JHNOnGB8gazRsDZSsQT9Y5wnMiO+7nliHZkTQqaKEirKXKp9x/xSriAQ"><link rel="preload" href="/karta-v9-rs-e3de16c9935589f9_bg.wasm" crossorigin="anonymous" integrity="sha384-qUuuiCfwmZD+Pum0APcQXOaCH21VDLg6sWbVhIL+dvlw3YI0DzyxSETwOEZI6qTI" as="fetch" type="application/wasm"></head>
 <body>
 <noscript><p style="padding:20px;font-family:system-ui">Для работы карты нужен JavaScript с WebAssembly.</p></noscript>
 </body>
