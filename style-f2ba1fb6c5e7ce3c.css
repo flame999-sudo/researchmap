@@ -719,6 +719,11 @@ body.right-open .island.minimap-island{right:324px}
    прячется (страница не скроллится). dvh отдаёт layout-выоту без хрома браузера,
    а ResizeObserver в приложении переподгоняет холст при появлении/скрытии панели. */
 html,body{height:100vh;height:100dvh}
+/* Полноэкранный режим с иконки «Домой»: статус-бар полупрозрачный и контент
+   уходит под него — верхним островам и панелям нужен верхний safe-area отступ. */
+.islands:not(.islands-bottom){top:calc(10px + env(safe-area-inset-top,0px))}
+.islands-bottom{top:auto}
+aside{top:calc(10px + env(safe-area-inset-top,0px))}
 .islands-bottom{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .bulkbar{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .toasts{bottom:calc(46px + env(safe-area-inset-bottom,0px))}
