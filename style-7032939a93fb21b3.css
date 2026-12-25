@@ -711,14 +711,17 @@ body.right-open .island.minimap-island{right:324px}
   .islands.search-open .isl-search input[type=search]{width:150px;padding:0 6px;opacity:1}
   .islands.search-open .isl-search kbd{display:block}
   .chip{font-size:11px;padding:3px 8px}
+  /* Вся нижняя панель в одну линию: зум, вписать, центр и проекции не переносятся. */
+  .islands-bottom{max-width:calc(100% - 24px);flex-wrap:nowrap;gap:6px}
+  .islands-bottom #islZoom .zoomval{min-width:26px;font-size:10px}
 }
 /* iPhone/iOS Safari: нижняя адресная строка перекрывает низ приложения и не
    прячется (страница не скроллится). dvh отдаёт layout-выоту без хрома браузера,
    а ResizeObserver в приложении переподгоняет холст при появлении/скрытии панели. */
-html,body{height:100vh;height:var(--vvh,100dvh)}
-.islands-bottom{bottom:calc(12px + var(--bar-inset,0px) + env(safe-area-inset-bottom,0px))}
-.bulkbar{bottom:calc(14px + var(--bar-inset,0px) + env(safe-area-inset-bottom,0px))}
-.toasts{bottom:calc(46px + var(--bar-inset,0px) + env(safe-area-inset-bottom,0px))}
+html,body{height:100vh;height:100dvh}
+.islands-bottom{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.bulkbar{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.toasts{bottom:calc(46px + env(safe-area-inset-bottom,0px))}
 /* Настройки (плавающая панель слева) сдвигают холст вправо на десктопе —
    как body.set-open в v9; на узких экранах панель перекрывает холст. */
 body.set-open canvas.canvas{left:342px;width:calc(100% - 342px)}
