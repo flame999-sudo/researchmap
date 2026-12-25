@@ -761,23 +761,24 @@ body.left-open .islands-bottom{padding-left:324px}
   .islands:not(.islands-bottom){top:calc(env(safe-area-inset-top,0px) + 4px)}
   aside{top:calc(env(safe-area-inset-top,0px) + 4px)}
 }
-/* Ориентир Freeform (мобильный): крупные круглые/пилюлевидные кнопки 52px,
-   полупрозрачные с блюром, краевые отступы 16px. Десктоп не затрагиваем. */
+/* Ориентир Freeform (мобильный), измерено по референсу на 390pt:
+   круглые кнопки Ø45 у краёв — у нас острова-пилюли 40px с круглыми кнопками 36px;
+   краевые отступы 14px; верх — 8px под Dynamic Island; низ — у границы safe-area. */
 @media (max-width:820px){
-  .islands{--isl-h:52px;padding-left:16px;padding-right:16px}
-  body.left-open .islands{padding-left:16px}
-  body.right-open .islands{padding-right:16px}
+  .islands{--isl-h:40px;padding-left:14px;padding-right:14px;gap:6px}
+  body.left-open .islands{padding-left:14px}
+  body.right-open .islands{padding-right:14px}
   .island{border-radius:999px;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5)}
-  .island-btn.sq{width:44px;height:44px;border-radius:50%}
-  .island-btn svg{width:20px;height:20px}
-  .island .seg button{height:42px;padding:0 11px}
-  .island .seg button svg{width:19px;height:19px}
-  .islands:not(.islands-bottom){top:calc(env(safe-area-inset-top,0px) + 10px)}
-  aside{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:16px}
-  aside.left{left:16px}
-  aside.right{right:16px}
-  .islands-bottom{padding-left:16px}
-  body.left-open .islands-bottom{padding-left:16px}
-  .islands.islands-bottom{bottom:calc(env(safe-area-inset-bottom,0px) * 0.35 + 10px)}
-  #islZoom .island-btn.sq{width:38px}
+  .island-btn.sq{width:36px;height:36px;border-radius:50%}
+  .island-btn svg{width:19px;height:19px}
+  .island .seg button{height:32px;padding:0 8px}
+  .island .seg button svg{width:18px;height:18px}
+  .islands:not(.islands-bottom){top:calc(env(safe-area-inset-top,0px) + 8px)}
+  aside{top:calc(env(safe-area-inset-top,0px) + 8px);bottom:14px}
+  aside.left{left:14px}
+  aside.right{right:14px}
+  .islands-bottom{padding-left:14px}
+  body.left-open .islands-bottom{padding-left:14px}
+  .islands.islands-bottom{bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}
+  #islZoom .island-btn.sq{width:30px;height:34px}
 }
