@@ -748,4 +748,7 @@ body.left-open .islands-bottom{padding-left:312px}
   body.left-open .islands{padding-left:12px}
   body.right-open .islands{padding-right:12px}
   .islands.islands-bottom{bottom:calc(env(safe-area-inset-bottom,0px) * 0.35 + 2px)}
+  /* Верхние острова и панели — чуть выше: 8px поверх safe-area зоны. */
+  .islands:not(.islands-bottom){top:calc(env(safe-area-inset-top,0px) + 8px)}
+  aside{top:calc(env(safe-area-inset-top,0px) + 8px)}
 }
