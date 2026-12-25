@@ -712,6 +712,13 @@ body.right-open .island.minimap-island{right:324px}
   .islands.search-open .isl-search kbd{display:block}
   .chip{font-size:11px;padding:3px 8px}
 }
+/* iPhone/iOS Safari: нижняя адресная строка перекрывает низ приложения и не
+   прячется (страница не скроллится). dvh отдаёт layout-выоту без хрома браузера,
+   а ResizeObserver в приложении переподгоняет холст при появлении/скрытии панели. */
+html,body{height:100vh;height:100dvh}
+.islands-bottom{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.bulkbar{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.toasts{bottom:calc(46px + env(safe-area-inset-bottom,0px))}
 /* Настройки (плавающая панель слева) сдвигают холст вправо на десктопе —
    как body.set-open в v9; на узких экранах панель перекрывает холст. */
 body.set-open canvas.canvas{left:342px;width:calc(100% - 342px)}
