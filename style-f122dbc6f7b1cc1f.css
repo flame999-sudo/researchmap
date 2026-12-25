@@ -814,31 +814,28 @@ canvas.canvas{height:calc(100% + 56px)}
 .island-btn svg,.seg button svg{stroke-width:2.5}
 @media (max-width:820px){
   /* Liquid Glass — iOS 26 / Freeform: тонкое стекло поверх контента.
-     Светлая тема: почти прозрачная белая подложка + blur/saturate, сверху блик,
-     по краям тонкая светлая кромка, снизу мягкая тень. Тёмная тема — тёмное стекло.
-     backdrop-filter режет только фон под островом, иконки остаются резкими. */
+     Контуры намеренно приглушены: без жёсткой обводки и ярких бликов,
+     разделение с фоном дают blur, очень тонкая кромка и рассеянная тень. */
   .island{
     background:
-      linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 38%,rgba(255,255,255,.14)),
+      linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.05) 42%,rgba(255,255,255,.08)),
       color-mix(in srgb,var(--surface) 34%,transparent);
     -webkit-backdrop-filter:blur(18px) saturate(1.6);
     backdrop-filter:blur(18px) saturate(1.6);
-    border:1px solid color-mix(in srgb,var(--icon-strong) 16%,transparent);
+    border:1px solid color-mix(in srgb,var(--icon-strong) 6%,transparent);
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.75),
-      inset 0 -1px 0 rgba(255,255,255,.25),
-      0 10px 28px rgba(0,0,0,.16);
+      inset 0 1px 0 rgba(255,255,255,.35),
+      0 6px 18px rgba(60,50,30,.10);
   }
   [data-theme="atlas"] .island,
   :root:not([data-theme="paper"]) .island{
     background:
-      linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 42%,rgba(255,255,255,.07)),
+      linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 46%,rgba(255,255,255,.04)),
       color-mix(in srgb,var(--surface) 46%,transparent);
-    border-color:color-mix(in srgb,#fff 18%,transparent);
+    border-color:color-mix(in srgb,#fff 7%,transparent);
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.28),
-      inset 0 -1px 0 rgba(255,255,255,.08),
-      0 10px 28px rgba(0,0,0,.35);
+      inset 0 1px 0 rgba(255,255,255,.12),
+      0 8px 22px rgba(0,0,0,.28);
   }
   .island .island-btn{background:transparent}
   .island .island-btn:hover{background:transparent}
