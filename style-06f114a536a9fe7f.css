@@ -721,7 +721,10 @@ body.right-open .island.minimap-island{right:324px}
 /* iPhone/iOS Safari: нижняя адресная строка перекрывает низ приложения и не
    прячется (страница не скроллится). dvh отдаёт layout-выоту без хрома браузера,
    а ResizeObserver в приложении переподгоняет холст при появлении/скрытии панели. */
-html,body{height:100vh;height:100dvh}
+html,body{height:100vh;height:var(--vvh,100dvh)}
+/* visualViewport (--vvh из JS): на iOS standalone 100dvh может превышать
+   видимую высоту — контент уезжает под нижний край экрана. vv.height —
+   это именно видимая область, по ней и sized приложение. */
 /* Полноэкранный режим с иконки «Домой»: статус-бар полупрозрачный и контент
    уходит под него — верхним островам и панелям нужен верхний safe-area отступ. */
 .islands:not(.islands-bottom){top:calc(12px + env(safe-area-inset-top,0px))}
@@ -752,7 +755,7 @@ body.left-open .islands-bottom{padding-left:324px}
   body.left-open .islands{padding-left:12px}
   body.right-open .islands{padding-right:12px}
   .islands.islands-bottom{bottom:calc(env(safe-area-inset-bottom,0px) * 0.35 + 2px)}
-  /* Верхние острова и панели — чуть выше: 8px поверх safe-area зоны. */
-  .islands:not(.islands-bottom){top:calc(env(safe-area-inset-top,0px) + 8px)}
-  aside{top:calc(env(safe-area-inset-top,0px) + 8px)}
+  /* Верхние острова и панели — чуть выше: 4px поверх safe-area зоны. */
+  .islands:not(.islands-bottom){top:calc(env(safe-area-inset-top,0px) + 4px)}
+  aside{top:calc(env(safe-area-inset-top,0px) + 4px)}
 }
