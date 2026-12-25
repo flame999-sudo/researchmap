@@ -780,7 +780,7 @@ body.left-open .islands-bottom{padding-left:324px}
   aside.right{right:14px}
   .islands-bottom{padding-left:14px}
   body.left-open .islands-bottom{padding-left:14px}
-  .islands.islands-bottom{bottom:calc(env(safe-area-inset-bottom,0px) + 2px)}
+  .islands.islands-bottom{bottom:var(--bar-inset,36px)}
   #islZoom .island-btn.sq{width:32px;height:38px}
   /* Значок проекций — круглый, как остальные кнопки (подпись свёрнута на мобильном). */
   #presetsBtn{width:38px;height:38px;padding:0;border-radius:50%;justify-content:center}
