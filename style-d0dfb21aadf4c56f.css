@@ -702,6 +702,8 @@ body.right-open .island.minimap-island{right:324px}
   body.left-open .islands{padding-left:12px}
   body.right-open .islands{padding-right:12px}
   .island.minimap-island{display:none}
+  /* Нижние кнопки — почти у самого края (поверх safe-area зоны домашнего индикатора). */
+  .islands-bottom{bottom:calc(4px + env(safe-area-inset-bottom,0px))}
 }
 /* Узкий экран: поиск сворачивается в значок (раскрывается по тапу на лупу),
    чтобы острова влезали в одну строку. */
