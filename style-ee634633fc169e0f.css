@@ -681,6 +681,13 @@ details.card>summary{cursor:pointer;font-size:10px;text-transform:uppercase;lett
 details.src summary{cursor:pointer;list-style:none}
 .list-item.rel{align-items:flex-start}
 .list-item.rel span:last-child{white-space:normal}
+/* Вкладка «Связи»: предикаты-группы и маршруты производных (формат пользователя). */
+.rel-pred{font-size:12px;font-weight:700;color:var(--ink);margin:12px 2px 6px;line-height:1.35}
+.rel-pred:first-of-type{margin-top:2px}
+.rel-pred.derived{color:var(--ink2)}
+.rel-via{font-size:11px;color:var(--ink3);margin:-2px 2px 8px 18px;line-height:1.4}
+/* Заголовок вкладки «Связи» — обычный регистр, не капс служебных карточек. */
+.links-card>h3{text-transform:none;letter-spacing:.01em;font-size:12px;color:var(--ink)}
 .kv b{overflow-wrap:anywhere}
 /* ---------- острова и миникарта едут синхронно с панелями ----------
    Панели в v9 анимируются transform .22s cubic-bezier(.2,.9,.3,1); острова
