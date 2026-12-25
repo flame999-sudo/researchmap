@@ -236,6 +236,9 @@ function __wbg_get_imports() {
             const ret = arg0.clientY;
             return ret;
         },
+        __wbg_clip_ae6c74aaf58b9241: function(arg0) {
+            arg0.clip();
+        },
         __wbg_cloneNode_62bf72bc336af4c1: function() { return handleError(function (arg0) {
             const ret = arg0.cloneNode();
             return ret;
