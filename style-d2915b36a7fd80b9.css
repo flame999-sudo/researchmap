@@ -651,8 +651,8 @@ body.set-open svg.canvas{left:354px;width:calc(100% - 354px)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .src summary{cursor:pointer;list-style:none;opacity:.5;text-align:right}.list-item.rel{align-items:flex-start}.list-item.rel span:last-child{white-space:normal}[data-der],#tagFiltersWrap,#islContour,#islNode,#islHistory,#bulkTag,#bulkDel,#tabsStudent [data-tab="paths"],label.switch.subj,label.switch:has(#cExcluded),#cColor option[value="focus"],#cColor option[value="level"],#cColor option[value="role"],#cColor option[value="valid"],#cGroup option[value="facet"]{display:none!important}
 :root:not([data-theme="paper"]),[data-theme="atlas"]{
---bg:#131313;--bg2:#181818;--surface:#1d1d1d;--surface2:#262626;--overlay:#313131;
---line:#343434;--line2:#4d4d4d;--scrim:rgba(8,8,8,.74);
+--bg:#000000;--bg2:#141414;--surface:#1c1c1e;--surface2:#262628;--overlay:#313136;
+--line:#343438;--line2:#4d4d52;--scrim:rgba(0,0,0,.74);
 --ink:#ececec;--ink2:#b9b9b9;--ink3:#858585;
 --dom:#8a8f98;--dom2:#a9aeb6;--dom-ink:#111;
 --grad:linear-gradient(118deg,#6f737a,#b4b8bf);}
