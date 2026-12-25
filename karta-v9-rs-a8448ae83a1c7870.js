@@ -616,6 +616,10 @@ function __wbg_get_imports() {
             const ret = Array.of(arg0);
             return ret;
         },
+        __wbg_offsetTop_8782eb13a6fc8c45: function(arg0) {
+            const ret = arg0.offsetTop;
+            return ret;
+        },
         __wbg_ok_d445f422caac89f0: function(arg0) {
             const ret = arg0.ok;
             return ret;
@@ -698,6 +702,9 @@ function __wbg_get_imports() {
         __wbg_scale_519a1cf65e323c1e: function() { return handleError(function (arg0, arg1, arg2) {
             arg0.scale(arg1, arg2);
         }, arguments); },
+        __wbg_scrollTo_f8088cc7553361fb: function(arg0, arg1, arg2) {
+            arg0.scrollTo(arg1, arg2);
+        },
         __wbg_select_1511df17dbbfcfb9: function(arg0) {
             arg0.select();
         },
