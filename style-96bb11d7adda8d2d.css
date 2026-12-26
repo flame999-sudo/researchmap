@@ -1138,6 +1138,10 @@ canvas.canvas{height:calc(100% + 56px)}
 .island-btn:hover,.seg button:hover{color:var(--icon-strong)}
 .island-btn:focus-visible,.seg button:focus-visible{color:var(--icon-strong)}
 .island-btn.on,.seg button.on{color:var(--icon-strong)}
+/* Кнопка режима фокусирования в верхнем острове: активна — фирменная заливка. */
+.island-btn.focus-mode.on{background:var(--dom);color:var(--dom-ink)}
+.island-btn.focus-mode.on:hover{filter:brightness(1.08);color:var(--dom-ink)}
+.island-btn.focus-mode.on svg{stroke-width:2.2}
 .island-btn.acc{color:var(--dom-ink)}
 .island-btn.acc:hover{color:var(--dom-ink)}
 .island-btn svg,.seg button svg{display:block}

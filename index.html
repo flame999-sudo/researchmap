@@ -10,17 +10,17 @@
 <title>Карта научных ресурсов</title>
 <meta name="description" content="Читаемая карта научных ресурсов: шесть типов элементов, шесть типов прямых связей, проекции, выдача для курсовых.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%238a8f98'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/style-8601bda191bd354e.css" integrity="sha384-Hmx0eOV6zC2vr4wweUkLj9wABsW1dnGFhoHg5NQoQjLkQ9/RvYAWBPqbzdNuxtVQ"/>
+<link rel="stylesheet" href="/style-96bb11d7adda8d2d.css" integrity="sha384-/ObF/fPtHJ9lYMQaItsKUBWxqpvc7p16byUNjxc6gR1+dLJ2iYFS1ZOCiTqJ2je6"/>
 
 <script type="module">
-import init, * as bindings from '/karta-v9-rs-3170420f49d7eb66.js';
+import init, * as bindings from '/karta-v9-rs-e0001d18b67cd9bf.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: '/karta-v9-rs-646cddfe09b5f48a_bg.wasm' });
+    wasm = await init({ module_or_path: '/karta-v9-rs-2f714a29a257a8e3_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -31,7 +31,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
 
-<link rel="modulepreload" href="/karta-v9-rs-3170420f49d7eb66.js" crossorigin="anonymous" integrity="sha384-ci9s5ENtseP+C0moviau5r7z/AY+3dAry6DJdOpJ/sNVX0XS0mOi6RpuMJkI+fgJ"><link rel="preload" href="/karta-v9-rs-646cddfe09b5f48a_bg.wasm" crossorigin="anonymous" integrity="sha384-2G77/d+/CkrRdmjSuvkvQr7YKSYcPvonLSJ/xvOgWdT6zBiHBzWsldYpjMTaZE32" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/karta-v9-rs-e0001d18b67cd9bf.js" crossorigin="anonymous" integrity="sha384-y2a1SnaAQfimNR8LzpEB9srcIcRNACoYZC4HMzOaBQ0y7+U7UJjajO+ZGl73QS70"><link rel="preload" href="/karta-v9-rs-2f714a29a257a8e3_bg.wasm" crossorigin="anonymous" integrity="sha384-P0LDsYYwYa/ywKFTR51u6l5SIGMkIZSbb6Fqi9vYw6Y26RtiUiFpmQskwuEaa4hn" as="fetch" type="application/wasm"></head>
 <body>
 <noscript><p style="padding:20px;font-family:system-ui">Для работы карты нужен JavaScript с WebAssembly.</p></noscript>
 </body>
