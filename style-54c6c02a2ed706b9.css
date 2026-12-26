@@ -478,14 +478,14 @@ svg.lod-far .node.is-sel .nlabel{display:block}
    переопределения .islands-bottom .island ниже не должны его перебивать. */
 /* пресеты (десктоп): значок всегда в одном постоянном слоте слева и не двигается;
    при наведении остров только удлиняется вправо и добавляется подпись. */
-.isl-presets > .island-btn{gap:7px;padding:0 11px 0 4px;width:auto;justify-content:flex-start;overflow:hidden}
+.isl-presets > .island-btn{gap:7px;padding:0 11px 0 3px;width:auto;justify-content:flex-start;overflow:hidden}
 .isl-presets > .island-btn svg{flex:none;width:17px;height:17px;margin-left:0}
 .isl-presets #presetBtnLabel{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
   transition:max-width .18s ease,opacity .14s ease,padding .18s ease,margin .18s ease}
 .island.isl-presets:hover,
 .island.isl-presets:focus-within{width:auto}
 .isl-presets:hover > .island-btn,
-.isl-presets:focus-within > .island-btn{width:auto;gap:7px;padding:0 11px 0 4px}
+.isl-presets:focus-within > .island-btn{width:auto;gap:7px;padding:0 11px 0 3px}
 .isl-presets:hover #presetBtnLabel,
 .isl-presets:focus-within #presetBtnLabel{max-width:220px;opacity:1;padding-left:1px}
 .isl-presets > .island-btn svg{width:17px;height:17px}
