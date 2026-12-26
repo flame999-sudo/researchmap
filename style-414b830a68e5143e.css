@@ -104,8 +104,8 @@ body{
     linear-gradient(180deg,var(--glass-sheen-strong),rgba(255,255,255,0) 42%),
     linear-gradient(180deg,rgba(255,244,214,.06),rgba(255,244,214,0) 72%),
     color-mix(in srgb,var(--surface) var(--glass-fill),transparent);
-  -webkit-backdrop-filter:blur(20px) brightness(1.12) saturate(1.7) contrast(1.04);
-  backdrop-filter:blur(20px) brightness(1.12) saturate(1.7) contrast(1.04);
+  -webkit-backdrop-filter:blur(16px) brightness(1.12) saturate(1.7) contrast(1.04);
+  backdrop-filter:blur(16px) brightness(1.12) saturate(1.7) contrast(1.04);
   border:0;
   /* Максимальный HDR только по верхней и нижней граням: светящиеся полосы
      задают внутренние тени сверху/снизу, по бокам кромки нет. */
@@ -124,8 +124,8 @@ body{
     radial-gradient(145% 118% at 50% 0%,rgba(255,252,240,.14),rgba(255,252,240,0) 58%),
     linear-gradient(180deg,rgba(255,248,228,.12),rgba(255,255,255,0) 42%),
     color-mix(in srgb,var(--surface) 8%,transparent);
-  -webkit-backdrop-filter:blur(20px) brightness(1.08) saturate(1.45) contrast(1.03);
-  backdrop-filter:blur(20px) brightness(1.08) saturate(1.45) contrast(1.03);
+  -webkit-backdrop-filter:blur(16px) brightness(1.08) saturate(1.45) contrast(1.03);
+  backdrop-filter:blur(16px) brightness(1.08) saturate(1.45) contrast(1.03);
 }
 /* Тёмная тема: HDR + гауссов блюр под всем контролом и аккуратные белые
    грани только сверху и снизу (внутренние тени); по бокам кромки нет. */
@@ -134,8 +134,8 @@ body{
 }
 :root:not([data-theme="paper"]),[data-theme="atlas"] .island{
   background:color-mix(in srgb,var(--surface) var(--glass-fill),transparent);
-  -webkit-backdrop-filter:blur(24px) brightness(1.35) saturate(1.8) contrast(1.05);
-  backdrop-filter:blur(24px) brightness(1.35) saturate(1.8) contrast(1.05);
+  -webkit-backdrop-filter:blur(18px) brightness(1.35) saturate(1.8) contrast(1.05);
+  backdrop-filter:blur(18px) brightness(1.35) saturate(1.8) contrast(1.05);
   border:0;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.38),
@@ -147,8 +147,8 @@ body{
 }
 :root:not([data-theme="paper"]),[data-theme="atlas"] .island.minimap-island{
   background:color-mix(in srgb,var(--surface) 10%,transparent);
-  -webkit-backdrop-filter:blur(24px) brightness(1.18) saturate(1.45) contrast(1.04);
-  backdrop-filter:blur(24px) brightness(1.18) saturate(1.45) contrast(1.04);
+  -webkit-backdrop-filter:blur(18px) brightness(1.18) saturate(1.45) contrast(1.04);
+  backdrop-filter:blur(18px) brightness(1.18) saturate(1.45) contrast(1.04);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.38),
     inset 0 -1px 0 rgba(255,255,255,.28),
@@ -167,8 +167,8 @@ body{
     linear-gradient(180deg,var(--glass-sheen-strong),rgba(255,255,255,0) 42%),
     linear-gradient(180deg,rgba(255,244,214,.12),rgba(255,244,214,0) 72%),
     color-mix(in srgb,var(--surface) var(--glass-fill),transparent);
-  -webkit-backdrop-filter:blur(20px) saturate(1.5);
-  backdrop-filter:blur(20px) saturate(1.5);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  backdrop-filter:blur(16px) saturate(1.5);
   border:1px solid var(--glass-edge);
   border-radius:999px;
   box-shadow:
@@ -281,12 +281,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus
 .seg{display:flex;background:var(--bg2);border:0;border-radius:var(--r-sm);padding:2px;gap:2px}
 .seg button{
   font-family:var(--sans);font-size:13px;font-weight:500;color:var(--icon-soft);background:transparent;border:0;
-  padding:4px 9px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:.14s;position:relative}
-.seg button:hover{color:var(--icon-strong);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-/* Активный инструмент: мягкая светлая подложка с верхним бликом; неактивный
-   остаётся только значком. Переход не дергается — подложка плавно появляется. */
-.seg button.on{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--icon-strong);
-  box-shadow:0 1px 3px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.18)}
+  padding:0;width:32px;height:26px;justify-content:center;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .16s ease,color .16s ease,box-shadow .16s ease;position:relative}
+.seg button:hover{color:var(--icon-strong);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* Активный инструмент: та же геометрия, только мягкая светлая подложка.
+   Неактивный — только значок приглушённого цвета, без плашки. */
+.seg button.on{background:color-mix(in srgb,var(--ink) 13%,transparent);color:var(--icon-strong);
+  box-shadow:0 1px 3px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.14)}
 .seg button svg{width:16px;height:16px}
 /* ---------- раскладка ---------- */
 main{position:relative;z-index:var(--z-main);display:grid;grid-template-columns:1fr;min-height:0}
@@ -472,18 +472,20 @@ svg.lod-far .node.is-sel .nlabel{display:block}
 .badge.subj{color:color-mix(in srgb,var(--subj) 80%,var(--ink))}
 .badge.live{pointer-events:auto}
 .islands-bottom{position:absolute;left:12px;right:auto;max-width:calc(100% - 200px);bottom:12px;top:auto;padding:0;z-index:6;gap:8px;
-  pointer-events:none;flex-wrap:wrap;row-gap:6px}
-.islands-bottom > .island{width:auto;pointer-events:auto}
-/* пресеты: кнопка всегда одного размера; подпись видна сразу и не прыгает
-   по hover — иначе капсула заметно меняет ширину при наведении. */
-.isl-presets > .island-btn{gap:7px;padding:0 11px;width:auto;justify-content:center}
-.isl-presets > .island-btn svg{flex:none}
-.isl-presets #presetBtnLabel{max-width:220px;opacity:1;overflow:hidden;white-space:nowrap;font-weight:500;
-  transition:opacity .14s ease}
+  pointer-events:none;flex-wrap:wrap;row-gap:6px;isolation:isolate;will-change:transform}
+.islands-bottom > .island{width:auto;pointer-events:auto;transform:translateZ(0);backface-visibility:hidden}
+/* Остров пресетов должен оставаться тем же стеклом, что верхние капсулы;
+   переопределения .islands-bottom .island ниже не должны его перебивать. */
+/* пресеты (десктоп): значок всегда в одном постоянном слоте слева и не двигается;
+   при наведении остров только удлиняется вправо и добавляется подпись. */
+.isl-presets > .island-btn{gap:7px;padding:0 11px 0 4px;width:auto;justify-content:flex-start;overflow:hidden}
+.isl-presets > .island-btn svg{flex:none;width:17px;height:17px;margin-left:0}
+.isl-presets #presetBtnLabel{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+  transition:max-width .18s ease,opacity .14s ease,padding .18s ease,margin .18s ease}
 .island.isl-presets:hover,
 .island.isl-presets:focus-within{width:auto}
 .isl-presets:hover > .island-btn,
-.isl-presets:focus-within > .island-btn{width:auto;gap:7px;padding:0 11px}
+.isl-presets:focus-within > .island-btn{width:auto;gap:7px;padding:0 11px 0 4px}
 .isl-presets:hover #presetBtnLabel,
 .isl-presets:focus-within #presetBtnLabel{max-width:220px;opacity:1;padding-left:1px}
 .isl-presets > .island-btn svg{width:17px;height:17px}
@@ -518,8 +520,8 @@ svg.lod-far .node.is-sel .nlabel{display:block}
     linear-gradient(180deg,var(--glass-sheen-strong),rgba(255,255,255,0) 42%),
     linear-gradient(180deg,rgba(255,244,214,.12),rgba(255,244,214,0) 72%),
     color-mix(in srgb,var(--surface) var(--glass-fill),transparent);
-  -webkit-backdrop-filter:blur(20px) saturate(1.5);
-  backdrop-filter:blur(20px) saturate(1.5);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  backdrop-filter:blur(16px) saturate(1.5);
   border:1px solid var(--glass-edge);
   box-shadow:
     inset 0 1px 0 var(--glass-hi),
@@ -532,8 +534,8 @@ svg.lod-far .node.is-sel .nlabel{display:block}
     linear-gradient(180deg,var(--glass-sheen-strong),rgba(255,255,255,0) 42%),
     linear-gradient(180deg,rgba(255,244,214,.06),rgba(255,244,214,0) 72%),
     color-mix(in srgb,var(--surface) var(--glass-fill),transparent);
-  -webkit-backdrop-filter:blur(20px) brightness(1.12) saturate(1.7) contrast(1.04);
-  backdrop-filter:blur(20px) brightness(1.12) saturate(1.7) contrast(1.04);
+  -webkit-backdrop-filter:blur(16px) brightness(1.12) saturate(1.7) contrast(1.04);
+  backdrop-filter:blur(16px) brightness(1.12) saturate(1.7) contrast(1.04);
   border:0;
   box-shadow:
     inset 0 1px 0 rgba(255,252,240,.95),
@@ -545,8 +547,8 @@ svg.lod-far .node.is-sel .nlabel{display:block}
 }
 :root:not([data-theme="paper"]),[data-theme="atlas"] .islands-bottom .island{
   background:color-mix(in srgb,var(--surface) var(--glass-fill),transparent);
-  -webkit-backdrop-filter:blur(24px) brightness(1.35) saturate(1.8) contrast(1.05);
-  backdrop-filter:blur(24px) brightness(1.35) saturate(1.8) contrast(1.05);
+  -webkit-backdrop-filter:blur(18px) brightness(1.35) saturate(1.8) contrast(1.05);
+  backdrop-filter:blur(18px) brightness(1.35) saturate(1.8) contrast(1.05);
   border:0;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.38),
@@ -944,6 +946,9 @@ canvas.canvas{height:calc(100% + 56px)}
   /* Значок проекций — круглый, как остальные кнопки (подпись свёрнута на мобильном). */
   #presetsBtn{width:38px;height:38px;padding:0;border-radius:50%;justify-content:center}
   #presetsBtn svg{width:19px;height:19px}
+  /* Мобильно: проекции НЕ раскрываются — статичная круглая кнопка, подпись скрыта всегда. */
+  .isl-presets > .island-btn{gap:0!important;padding:0!important;width:38px!important}
+  .isl-presets #presetBtnLabel{display:none!important}
   /* Мобильный состав контролов: без зум-пилюли, без переключателя курсор/рука
      (панорама — тягой по пустому месту) и без кнопки «центр» (центрирование уже
      происходит при выборе); остаётся только «Вписать» и значок проекций.
