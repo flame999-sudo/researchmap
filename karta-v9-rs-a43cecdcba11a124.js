@@ -226,6 +226,9 @@ function __wbg_get_imports() {
         __wbg_clearRect_f3a5000a617b4dff: function(arg0, arg1, arg2, arg3, arg4) {
             arg0.clearRect(arg1, arg2, arg3, arg4);
         },
+        __wbg_clearTimeout_0f2aca2ebb5cc172: function(arg0, arg1) {
+            arg0.clearTimeout(arg1);
+        },
         __wbg_click_e752e8ab8f11b843: function(arg0) {
             arg0.click();
         },
