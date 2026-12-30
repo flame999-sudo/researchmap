@@ -1201,11 +1201,17 @@ body.left-open .islands-bottom{padding-left:324px}
   body.left-open .islands-bottom{padding-left:14px}
   .islands.islands-bottom{bottom:var(--bar-inset,30px)}
   #islZoom .island-btn.sq{width:32px;height:38px}
+  /* Остров «Вписать» — та же капсула 44px, что остальные; кнопка 38px по центру. */
   #islFocus .island-btn.sq{width:38px;height:38px;border-radius:50%}
+  .island.isl-fitcorner{height:44px;justify-content:center;padding:0 3px}
   #islCorner .island-btn.sq{width:38px;height:38px;border-radius:50%}
-  /* Значок проекций — круглый, как остальные кнопки (подпись свёрнута на мобильном). */
+  /* Значок проекций — круглый, как остальные кнопки (подпись свёрнута на мобильном).
+     Остров пресетов — той же высоты 44px, что остальные острова: иначе нижний ряд
+     выглядит разнокалиберным (круг 38px против капсул 44px). Кнопка внутри — 38px по центру. */
   #presetsBtn{width:38px;height:38px;padding:0;border-radius:50%;justify-content:center}
-  .island.isl-presets{width:38px!important;height:38px!important;padding:0!important;border-radius:50%!important}
+  .island.isl-presets{width:44px;height:44px;padding:0;border-radius:999px;justify-content:center}
+  .isl-presets > .island-btn{place-items:center;gap:0;padding:0;width:38px;height:38px}
+  .isl-presets > .island-btn > span:first-child{width:38px;height:38px;margin:0;justify-self:center}
   #presetsBtn svg{width:19px;height:19px}
   /* Активный инструмент на мобильном — то же спокойное усиление значка, без капли. */
   /* Мобильно: проекции НЕ раскрываются — статичная круглая кнопка, подпись скрыта всегда. */
@@ -1217,6 +1223,58 @@ body.left-open .islands-bottom{padding-left:324px}
      Правый кластер прижат к краю через тему (margin-auto был на скрытом islTool). */
   #islZoom,#islTool,#centerBtn{display:none}
   #islTheme{margin-left:auto}
+  /* Правая группа сверху: автоотступ жил на скрытом islTool — переносим на фокус,
+     иначе фокус/назад/инспектор кучкуются у левого края. */
+  #islFocusMode{margin-left:auto}
+}
+/* ── Мобильные панели — плавающие листы снизу, как у Pages: с отступами со всех
+   сторон (не от края до края), большой радиус со всех углов, ручка захвата,
+   название по центру, крестик-кружок справа. Сидят низко: занимают нижнюю
+   часть экрана (~38% высоты, как лист в Pages на референсе), холст сверху
+   остаётся виден и доступен. Выезд — снизу
+   той же пружиной, что боковой на десктопе. Десктоп эти правила не включает. */
+@media (max-width:820px){
+  aside.left,aside.right,#settingsPanel{
+    left:12px;right:12px;top:auto;width:auto;max-width:none;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 12px);height:38dvh;max-height:calc(100dvh - 96px);
+    border-radius:26px;
+    transform:translateY(calc(100% + 24px));
+  }
+  /* Специфичность выше aside.left/right выше: иначе нижнее правило бьёт aside.open. */
+  aside.left.open,aside.right.open,#settingsPanel.open{transform:none}
+  /* Ручка захвата листа сверху по центру (как у Pages). */
+  aside::after{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);
+    width:36px;height:5px;border-radius:999px;background:color-mix(in srgb,var(--ink) 32%,transparent);z-index:7;pointer-events:none}
+  /* Плавающий лист: нижняя HDR-кромка стекла снова нужна (край листа виден целиком). */
+  aside::before{display:block}
+  /* Шапка: название — абсолютно по центру панели (левый тогл скрыт, его слот
+     не участвует в центрировании); крестик-кружок справа в потоке. */
+  .pane-head{position:relative;padding:14px 12px 8px;min-height:52px}
+  .pane-head h3{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+    text-align:center;font-size:15px;pointer-events:none}
+  .pane-head .insp-tgl{display:none}
+  .pane-head{justify-content:flex-end}
+  .pane-head .icon-btn{width:34px;height:34px;flex:none;border-radius:50%;
+    background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink2);font-size:14px}
+  .pane-head .icon-btn:hover{background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink)}
+  /* В инспекторе рядом с крестиком живут импорт/справка — не ломаем их вид, прячем только левый тогл выше. */
+  #inspectorHead{gap:6px;justify-content:flex-end}
+  #inspectorHead h3{text-align:center}
+  /* Инспектор без шапки: надпись и верхние кнопки (импорт/справка/крестик) убраны,
+     первой строкой идут вкладки «Карточка/Связи» — лист сразу с контента.
+     Справку и импорт/экспорт вернём в это место отдельным решением.
+     Закрытие — свайпом вниз по ручке и тапом по пустому холсту. */
+  #inspectorHead{display:none}
+  aside.right .pane-scroll{padding-top:0}
+  /* Ручка листа (top:8px) висит над полосой вкладок: даём вкладкам отступ сверху,
+     чтобы ручка не налезала на переключатель. body-префикс поднимает специфичность
+     выше позднего правила дорожки (margin:6px…!important вне этой медиы). */
+  body #tabsStudent{margin-top:20px !important}
+  /* Фильтры и настройки — в той же логике: без шапок, первой строкой вкладки
+     (Фильтры/Выдача и Отображение/Взаимодействие). Крестики шапок убраны вместе
+     с ними; закрытие — повторным нажатием кнопки острова и тапом по пустому холсту. */
+  #filtersHead,#settingsHead{display:none}
+  body #left .lefttabs,body #settingsPanel .lefttabs{margin-top:20px !important}
 }
 /* Иконки строго по центру кнопок; обе кнопки курсор/рука видны и на мобильных
    (правило v9 прятало неактивную — переключать инструмент было нечем). */
